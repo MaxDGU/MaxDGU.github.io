@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Happens When Data Isn&#x27;t IID? Representational Structure in Meta-Learning — Max Gupta</title>
+<meta name="description" content="Most of machine learning assumes the world is IID. But what happens when it&#x27;s not?">
+<meta name="author" content="Max Gupta">
+<meta property="og:title" content="What Happens When Data Isn&#x27;t IID? Representational Structure in Meta-Learning">
+<meta property="og:description" content="Most of machine learning assumes the world is IID. But what happens when it&#x27;s not?">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2016%2016'%3E%3Cellipse%20cx='7.2'%20cy='10'%20rx='4.6'%20ry='3.2'%20fill='%23B4834C'%20transform='rotate(-20%207.2%2010)'/%3E%3Cline%20x1='11.2'%20y1='9'%20x2='11.2'%20y2='1.6'%20stroke='%23B4834C'%20stroke-width='1.3'/%3E%3C/svg%3E">
+<link rel="alternate" type="application/rss+xml" title="Max Gupta — Writing" href="../feed.xml">
+<script>
+(function(){
+  try{
+    var t=localStorage.getItem("site-reading-theme-v1");
+    if(t==="dark") document.documentElement.setAttribute("data-reading","dark");
+  }catch(e){}
+})();
+</script>
+<link rel="stylesheet" href="../../assets/css/editorial.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});"></script>
+</head>
+<body>
+<div class="corner-controls">
+  <button id="theme-toggle" class="pill-ctl" type="button" aria-pressed="false" aria-label="Switch to dark reading theme">
+    <span class="theme-dot" aria-hidden="true"></span><span id="theme-label">Night</span>
+  </button>
+  <a class="pill-ctl" href="../../#arts" aria-label="Switch to the arts field">
+    <span class="tog-dot" aria-hidden="true"></span><span>Arts</span>
+  </a>
+</div>
+
+<main class="page">
+  <nav class="site-nav" aria-label="Primary">
+  <a href="../../#home">Home</a>
+  <a href="../../#news">News</a>
+  <a href="../../#publications">Papers</a>
+  <a href="../../writing/" class="active">Writing</a>
+</nav>
+
+  <a class="back-link" href="../">&larr; All writing</a>
+
+  <article>
+    <header class="article-head">
+      <div class="post-meta">
+        <time datetime="2025-10-07">Oct 7, 2025</time>
+        <span class="meta-sep">&middot;</span>
+        <span>6 min read</span>
+        <span class="meta-sep">/</span><span class="tag-label">Research &middot; Meta-Learning &middot; Interpretability</span>
+      </div>
+      <h1>What Happens When Data Isn&#x27;t IID? Representational Structure in Meta-Learning</h1>
+      <p class="article-subtitle">Most of machine learning assumes the world is IID. But what happens when it&#x27;s not?</p>
+      <p class="article-origin">Originally published on <a href="https://maxgupta662811.substack.com/p/what-happens-when-data-isnt-iid-representational" target="_blank" rel="noopener">Substack</a>.</p>
+    </header>
+
+    <div class="prose">
+<p>Most of machine learning assumes that data points are independent and identically distributed (IID): we batch our data indiscriminately, apply ungodly amounts of compute, and <em>finito</em>. But in the real world, the IID assumption is hardly ever true. Languages, motor skills, and even visual concepts share deep structure across tasks. <strong>Meta-learning</strong> is a framework that takes this structure seriously.</p>
+<p>Instead of a single gradient descent loop over all data (as in SGD or Adam), meta-learning introduces an <strong>inner loop</strong> that adapts to each task and an <strong>outer loop</strong> that optimizes for fast adaptation across tasks. This dual structure encourages the model to encode knowledge that generalizes — not just across examples, but across entire tasks. On top of adding the algorithmic improvement of a meta-gradient (the extra layer of gradient descent), meta-learning implicitly adds an additional assumption about the data we're learning from: <strong>training data is not IID</strong>.</p>
+<figure><img src="../../assets/blog/non-iid-meta-learning/fig1-meta-learning.png" alt="Figure 1: A meta-learning prediction task adapted from Binz et al. (2023): the inner loop of meta-learning is across a single prediction task (green box) and the outer loop is across a family of tasks (blue box). In this example of predicting the size of an insect type, each individual task is IID from the others, but the data-generating process (the evolutionary process that created all these various types of insects) is shared." loading="lazy"><figcaption>Figure 1: A meta-learning prediction task adapted from Binz et al. (2023): the inner loop of meta-learning is across a single prediction task (green box) and the outer loop is across a family of tasks (blue box). In this example of predicting the size of an insect type, each individual task is IID from the others, but the data-generating process (the evolutionary process that created all these various types of insects) is shared.</figcaption></figure>
+<p>Each task generates its own data, usually IID within the task but not across tasks. The goal of the meta-learner is to discover what structure is <em>shared</em> among them. In the real world, this is a reasonable prior. For instance, the <em>semantics</em> of speech often overlap across languages even when their <em>syntax</em> diverges dramatically. Similarly, in sports, we control the same muscles through a fixed set of nerve endings, yet the coordination patterns differ between kicking a soccer ball and running a marathon.</p>
+<p>Algorithms like <strong>Model-Agnostic Meta-Learning (MAML)</strong> operationalize this idea: they optimize a separate network for each task during the inner loop and then search for a set of parameters that generalize across all tasks in the outer loop. Empirically, meta-learning has been shown to help neural networks rapidly learn shared structure across linguistic, visual, and robotic manipulation domains.</p>
+<p>But what's going on inside these networks when tasks are represented in this distributed manner? If we partition our data more <em>parsimoniously</em> at train time, do we recover learned representations that are likewise parsimonious and more interpretable at test time? This question has real implications for interpretability. Most of machine learning assumes the IID setting, ignoring distributional structure. Meta-learning, by contrast, provides a way to <strong>model and manipulate data priors directly</strong> by partitioning datasets into tasks — often defined manually, reflecting the researcher's assumptions about structure.</p>
+<p>In a recent <a href="https://arxiv.org/abs/2503.23212" target="_blank" rel="noopener">paper</a> I presented at the <strong><a href="https://cognitivesciencesociety.org/cogsci-2025/" target="_blank" rel="noopener">Cognitive Science Society</a> conference</strong>, we tested the ability of simple convolutional vision models to meta-learn <strong>similarity relations between geometric shapes</strong>. Same–Different classification tasks were distributed across a range of shapes, each generated by a stochastic program to ensure no two examples were identical.</p>
+<p>While same–different classification has eluded standard neural networks for years (see a good summary of why in <a href="https://www.quantamagazine.org/same-or-different-ai-cant-tell-20210623/" target="_blank" rel="noopener">Quanta</a>), we found that meta-learning with MAML enabled models to generalize these relations to <em>completely novel stimuli</em>. But what representations were they using to do so?</p>
+<figure><img src="../../assets/blog/non-iid-meta-learning/fig2-shapes.png" alt="Figure 2: Same-Different shapes dataset from Gupta et al. (2025) — adapted from the SVRT dataset (Fleuret et al., 2011)." loading="lazy"><figcaption>Figure 2: Same-Different shapes dataset from Gupta et al. (2025) — adapted from the SVRT dataset (Fleuret et al., 2011).</figcaption></figure>
+<p>Partitioning these tasks into meta-learning episodes with <strong>support</strong> and <strong>query</strong> sets (as described elegantly in Lilian Weng's <a href="https://lilianweng.github.io/posts/2018-11-30-meta-learning/" target="_blank" rel="noopener">blog post</a>), a single episode looks like this:</p>
+<figure><img src="../../assets/blog/non-iid-meta-learning/fig3-episode.png" alt="Figure 3: A single meta-training episode from Gupta et al. (2025), with support set size 4 and query size 3. The model adapts on the support set in the inner loop, evaluates on the query set, and the loss over the query set feeds into the meta-loss across all tasks. Each episode encodes a unique task — in this example, the &quot;randomly colored irregular polygons&quot; task." loading="lazy"><figcaption><em>Figure 3: A single meta-training episode from Gupta et al. (2025), with support set size 4 and query size 3. The model adapts on the support set in the inner loop, evaluates on the query set, and the loss over the query set feeds into the meta-loss across all tasks. Each episode encodes a unique task — in this example, the "randomly colored irregular polygons" task.</em></figcaption></figure>
+<p>The model learns to adapt to a single task over the range of the support set before being evaluated on the query. This partitioning essentially allows the model the opportunity for more practice (train-time) within the training cycle itself. By randomly shuffling tasks and support lengths, we train the model to adapt across varying context lengths. At test-time then, the model is more robust to different test conditions.</p>
+<p>In a follow-up experiment, I explored how networks trained this way <strong>separate geometric concepts in their latent spaces</strong>. Using a simple t-SNE visualization, we observed clearer separation in the activations of later CNN layers under meta-learning than under standard supervised learning. Here's a GIF of the layer embeddings of a 6-layer CNN meta vs. vanilla trained on the above same-different tasks:</p>
+<figure><img src="../../assets/blog/non-iid-meta-learning/fig4-tsne-layers.gif" alt="Layer embeddings across Conv1 through Conv6 for meta-learned versus vanilla supervised CNNs on the same-different tasks." loading="lazy"><figcaption>Layer embeddings across Conv1 through Conv6 for meta-learned versus vanilla supervised CNNs on the same-different tasks.</figcaption></figure>
+<p>What we see is a progressive clustering as we go from the learned weights of Conv1 (the first convolutional layer) to Conv6 (the final convolutional layer). Critically, meta-learned weights are represented as multiple distinct clusters in the final layer, while vanilla supervised learning finds a uni-modal cluster.</p>
+<p>Encouragingly, prior work by <strong>Goldblum et al. (2020)</strong> found similar results: meta-learning produced clearer task separation in the learned weights of CNNs trained on <strong>miniImageNet</strong> compared to standard cross-entropy learning. This suggests that <strong>task-level modularity in representation space</strong> may be a general property of meta-learned networks.</p>
+<figure><img src="../../assets/blog/non-iid-meta-learning/fig5-goldblum.png" alt="Task clustering in meta-learned vs. standard supervised representations on miniImageNet (Goldblum et al., 2020)." loading="lazy"><figcaption>Task clustering in meta-learned vs. standard supervised representations on miniImageNet (Goldblum et al., 2020).</figcaption></figure>
+<h3 id="toward-a-more-interpretable-weight-space">Toward a More Interpretable Weight Space</h3>
+<p>In summary, if we <strong>bake structure into the data at train time</strong>, we often recover that structure in the learned latent spaces of neural networks. By partitioning data into distinct but related tasks, meta-learning produces a more <em>parsimonious weight space</em> — one in which we can begin mapping which weights correspond to which tasks.</p>
+<p>This opens a potential path toward <strong>interpretable modularity</strong>: being able to ablate or enhance a specific task representation by manipulating a subset of weights. In exploratory experiments for our CogSci paper, I identified small subsets of neurons most responsible for classifying <em>sameness</em> versus <em>difference</em> among shapes. There was high variability across model seeds, so these results weren't published — but the pattern was suggestive.</p>
+<p>I'm optimistic that, at larger scales and with more systematic analyses, such <strong>ablation-driven causal mappings</strong> could reveal how neural networks internalize relational concepts like similarity. Meta-learning, in this sense, may not only teach networks <em>how to learn</em> — it may also teach us <em>where to look</em>.</p>
+<h2 id="hierarchical-structure-and-representation-formation">Hierarchical Structure and Representation Formation</h2>
+<p>Meta-learning doesn't abandon the IID assumption entirely — it <em>restructures</em> it.
+In standard learning, we assume all examples are sampled IID from a single data distribution $p(x, y)$. In meta-learning, however, data generation is <strong>hierarchical</strong>:</p>
+<div class="math-block">$$\mathcal{T}_i \sim p(\mathcal{T}), \qquad (x_{ij}, y_{ij}) \sim p(x, y \mid \mathcal{T}_i)$$</div>
+<p>Here, tasks are sampled IID from a higher-level task distribution $p(\mathcal{T})$, and examples are IID <em>within</em> each task. This means the overall dataset is <em>not flatly IID</em>, but <strong>conditionally IID given the task structure</strong>. In the example in Figure 1, there is a known distribution across insect lengths that generates each individual dataset of lengths for a specific insect.</p>
+<p>This hierarchical structure likely leaves a signature in the <strong>representations learned by meta-trained networks</strong>. If the model repeatedly encounters data clustered by task, its latent representations may begin to reflect this hierarchy — forming <strong>task-level manifolds</strong> within the weight or activation space. This could explain why meta-learned networks exhibit clearer task separation than those trained with standard SGD: the inductive bias introduced by task-wise sampling forces the model to organize its representations according to higher-order relationships among tasks.</p>
+<p>A promising follow-up experiment would be to explicitly probe for this hierarchical organization. One way would be to construct a controlled meta-dataset where tasks are themselves grouped into "meta-tasks" — for instance, clusters of shape grammars that share similar generative rules. If the hierarchical hypothesis is correct, a two-level meta-learner (learning over both tasks and meta-tasks) should exhibit:</p>
+<ol>
+<li><strong>Nested structure in representation space</strong>, where intra-task similarity is captured at lower layers and inter-task similarity (between related shape grammars) emerges at higher layers; and</li>
+<li>Information-theoretic signatures of hierarchy, such as a decrease in mutual information between unrelated task embeddings and an increase within task families.</li>
+</ol>
+<p>This would move us closer to understanding whether meta-learning merely accelerates adaptation or also reconfigures representational geometry to mirror the statistical hierarchy of the environment — a step toward learning systems that not only learn from experience, but also <em>organize</em> their experiences in human-like ways.</p>
+    </div>
+  </article>
+  <nav class="post-nav" aria-label="Adjacent essays">
+    <div class="post-nav-slot prev"></div>
+    <div class="post-nav-slot next"><span class="post-nav-label">Newer &rarr;</span><a href="../increasing-context-length-in-llms/">Increasing Context Length in LLM&#x27;s, Decreasing in Humans?</a></div>
+  </nav>
+
+  <footer class="site-foot">
+    <span>Max Gupta</span>
+    <span><a href="../">All writing</a> &middot; <a href="../feed.xml">RSS</a></span>
+  </footer>
+</main>
+<script>
+(function(){
+  var btn=document.getElementById("theme-toggle");
+  var lbl=document.getElementById("theme-label");
+  if(!btn||!lbl) return;
+  function sync(){
+    var dark=document.documentElement.getAttribute("data-reading")==="dark";
+    lbl.textContent=dark?"Paper":"Night";
+    btn.setAttribute("aria-pressed",String(dark));
+    btn.setAttribute("aria-label",dark?"Switch to warm paper theme":"Switch to dark reading theme");
+  }
+  btn.addEventListener("click",function(){
+    var dark=document.documentElement.getAttribute("data-reading")==="dark";
+    if(dark){
+      document.documentElement.removeAttribute("data-reading");
+      try{ localStorage.setItem("site-reading-theme-v1","paper"); }catch(e){}
+    }else{
+      document.documentElement.setAttribute("data-reading","dark");
+      try{ localStorage.setItem("site-reading-theme-v1","dark"); }catch(e){}
+    }
+    sync();
+  });
+  sync();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Max Gupta — Writing</title>
+    <link>https://maxdgu.github.io/writing/</link>
+    <atom:link href="https://maxdgu.github.io/writing/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Longer notes on cognitive science, machine learning, interpretability, and whatever else has been occupying my attention.</description>
+    <language>en-us</language>
+    <lastBuildDate>Fri, 11 Dec 2026 20:34:23 +0000</lastBuildDate>
+    <item>
+      <title>Increasing Context Length in LLM&#x27;s, Decreasing in Humans?</title>
+      <link>https://maxdgu.github.io/writing/increasing-context-length-in-llms/</link>
+      <guid isPermaLink="true">https://maxdgu.github.io/writing/increasing-context-length-in-llms/</guid>
+      <pubDate>Sun, 09 Aug 2026 12:00:00 +0000</pubDate>
+      <description>Attention as the causal link between expanding machine context and shrinking human conversation.</description>
+    </item>
+    <item>
+      <title>What Happens When Data Isn&#x27;t IID? Representational Structure in Meta-Learning</title>
+      <link>https://maxdgu.github.io/writing/non-iid-meta-learning/</link>
+      <guid isPermaLink="true">https://maxdgu.github.io/writing/non-iid-meta-learning/</guid>
+      <pubDate>Tue, 07 Oct 2025 12:00:00 +0000</pubDate>
+      <description>Most of machine learning assumes the world is IID. But what happens when it&#x27;s not?</description>
+    </item>
+  </channel>
+</rss>

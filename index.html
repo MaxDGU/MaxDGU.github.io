@@ -10,6 +10,7 @@
 <meta property="og:type" content="profile">
 <meta name="author" content="Max Gupta">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2016%2016'%3E%3Cellipse%20cx='7.2'%20cy='10'%20rx='4.6'%20ry='3.2'%20fill='%23B4834C'%20transform='rotate(-20%207.2%2010)'/%3E%3Cline%20x1='11.2'%20y1='9'%20x2='11.2'%20y2='1.6'%20stroke='%23B4834C'%20stroke-width='1.3'/%3E%3C/svg%3E">
+<link rel="alternate" type="application/rss+xml" title="Max Gupta — Writing" href="./writing/feed.xml">
 <style>
 :root{
   --paper:#EDE7DB;
@@ -20,7 +21,9 @@
   --tobacco:#8A6B4F;
   --accent:#B4834C;
   --hairline:rgba(237,231,219,.14);
+  --serif:Georgia,"Times New Roman",serif;
   --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --ease:cubic-bezier(.3,.7,.3,1);
 }
 *{box-sizing:border-box}
 html{height:100%}
@@ -184,9 +187,42 @@ body[data-mode="science"] #arts{display:none}
 #science{
   max-width:44rem;
   margin:0 auto;
-  padding:clamp(56px,9vh,104px) 7vw clamp(64px,12vh,120px);
+  padding:clamp(52px,8vh,96px) 7vw clamp(64px,12vh,120px);
   font-size:17px;
+  user-select:text;
 }
+#science .site-nav{
+  display:flex;align-items:center;flex-wrap:wrap;gap:1.45em;
+  margin:0 0 2.5em;padding-bottom:.75em;
+  border-bottom:1px solid var(--rule);
+  font-family:var(--mono);font-size:11px;
+  letter-spacing:.22em;text-transform:uppercase;
+}
+#science .site-nav a{
+  color:var(--muted);text-decoration:none;position:relative;padding-bottom:2px;
+  transition:color .18s var(--ease);
+}
+#science .site-nav a:hover,#science .site-nav a.active{color:var(--ink-lt)}
+#science .site-nav a.active::after{
+  content:"";position:absolute;left:0;right:0;bottom:-4px;
+  height:1px;background:var(--accent);
+}
+#science .news-list{margin:0;padding:0;list-style:none}
+#science .news-list li{
+  display:flex;align-items:baseline;gap:1.25em;
+  padding:.62em 0;
+  border-bottom:1px solid var(--rule);
+  font-size:15.5px;line-height:1.56;
+}
+#science .news-list li:first-child{padding-top:.1em}
+#science .news-list li:last-child{border-bottom:none;padding-bottom:0}
+#science .news-date{
+  flex:none;width:5.6rem;
+  font-family:var(--mono);font-size:11px;
+  letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);
+}
+#science .news-body{flex:1;color:#2A2D33}
 #science h1{
   margin:0;
   font-size:clamp(30px,5vw,40px);
@@ -245,8 +281,30 @@ body[data-mode="science"] #arts{display:none}
 }
 #science .note{display:block;font-size:14.5px;color:var(--muted)}
 #science .contact{margin:0}
+#science .icon-row{
+  display:flex;align-items:center;flex-wrap:wrap;gap:1.35em;
+  margin:0 0 1.15em;
+}
+#science .icon-row a{
+  display:inline-flex;align-items:center;justify-content:center;
+  color:var(--muted);
+  text-decoration:none;
+  padding:4px;margin:-4px;
+  transition:color .18s var(--ease),transform .18s var(--ease);
+}
+#science .icon-row a:hover{
+  color:var(--accent);
+  transform:translateY(-1px);
+  text-decoration:none;
+}
+#science .icon-row svg{
+  width:21px;height:21px;display:block;
+}
+#science .cv-line{
+  margin:0;font-size:15px;color:var(--muted);
+}
 #science .foot{
-  margin:2.6em 0 0;font-family:var(--mono);
+  margin:2.2em 0 0;font-family:var(--mono);
   font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);
 }
 
@@ -284,6 +342,8 @@ body[data-mode="arts"] #toggle:hover{
 @media (max-width:600px){
   #toggle{top:14px;right:14px;padding:6px 12px 5px 10px}
   #science{font-size:16px;padding-top:76px}
+  #science .news-list li{flex-direction:column;gap:.2em}
+  #science .news-date{width:auto}
 }
 
 @media (prefers-reduced-motion:reduce){
@@ -300,6 +360,13 @@ body[data-mode="arts"] #toggle:hover{
 
 <!-- ======================= SCIENCE ======================= -->
 <main id="science">
+  <nav class="site-nav" aria-label="Primary">
+    <a href="./" class="active">Home</a>
+    <a href="#news">News</a>
+    <a href="#publications">Papers</a>
+    <a href="./writing/">Writing</a>
+  </nav>
+
   <header class="pg-head">
     <h1>Max Gupta</h1>
     <p class="sub">Psychology &#215; Computer Science</p>
@@ -309,43 +376,60 @@ body[data-mode="arts"] #toggle:hover{
       insights from mechanistic interpretability.
     </p>
     <p class="bio">
-      Before that I obtained my master&rsquo;s at <a href="https://www.princeton.edu/">Princeton</a>, in the
-      <a href="https://cocosci.princeton.edu/">Computational Cognitive Science lab</a> and the
-      <a href="https://ai.princeton.edu">Princeton Laboratory for Artificial Intelligence</a> with
-      <a href="https://cocosci.princeton.edu/tom/index.php">Tom Griffiths</a>, working on
-      meta-learning, few-shot concept learning, and human inductive biases in neural networks
-      (<a href="https://www.proquest.com/openview/a7b53e648a8e9a870068081271bfec73/1?pq-origsite=gscholar&amp;cbl=18750&amp;diss=y">see
-      thesis</a>). Earlier I spent three years as a consultant and software engineer, and studied applied
-      mathematics at <a href="https://www.columbia.edu/">Columbia University</a>.
+      Before that I obtained my M.S.E. in Computer Science at <a href="https://www.princeton.edu/">Princeton</a>
+      in the <a href="https://cocosci.princeton.edu/">Computational Cognitive Science lab</a>, and my B.A. in
+      Applied Mathematics from <a href="https://www.columbia.edu/">Columbia University</a>.
     </p>
   </header>
 
-  <section>
-    <h2>Education</h2>
-    <dl class="cv">
-      <dt>Princeton University</dt>
-      <dd>M.S.E., Computer Science. 2024&ndash;2026.
-          Graduate Fellowship (full tuition and teaching stipend).</dd>
-      <dt>Columbia University</dt>
-      <dd>B.A., Applied Mathematics. 2017&ndash;2021.
-          Dean&rsquo;s List; Heinrich Research Fellowship; Spritz Family Research Grant.</dd>
-    </dl>
+  <section id="news">
+    <h2>News</h2>
+    <ul class="news-list">
+      <li>
+        <span class="news-date">Oct 2026</span>
+        <span class="news-body">
+          <a href="https://arxiv.org/abs/2503.23212"><em>Convolutional neural networks can (meta-)learn the same-different relation</em></a>
+          has been accepted to <em>Cognitive Science</em>.
+        </span>
+      </li>
+      <li>
+        <span class="news-date">Sep 2026</span>
+        <span class="news-body">
+          <a href="https://openreview.net/forum?id=NDMPR3mo4l"><em>Cognitive steering of language models</em></a>
+          accepted to the Interpretability as a Science Workshop at NeurIPS 2026.
+        </span>
+      </li>
+      <li>
+        <span class="news-date">Jul 2026</span>
+        <span class="news-body">
+          <a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=8n1BqYUAAAAJ&amp;citation_for_view=8n1BqYUAAAAJ:5nxA0vEk-isC"><em>Meta-learning captures human-like geometric sensitivity</em></a>
+          published in the Proceedings of the 48th Annual Conference of the Cognitive Science Society (CogSci 2026).
+        </span>
+      </li>
+      <li>
+        <span class="news-date">Jul 2025</span>
+        <span class="news-body">
+          Two papers published in CogSci 2025.
+        </span>
+      </li>
+    </ul>
   </section>
 
-  <section>
+  <section id="publications">
     <h2>Representative Publications</h2>
     <ol class="pubs">
       <li>
         Murthy, S.*, <span class="au">Gupta, M.</span>*, Hawkins, R., &amp; Sosa, F. (2026).
         <a href="https://openreview.net/forum?id=NDMPR3mo4l">Cognitive steering of language models</a>.
         <span class="ven">Interpretability as a Science Workshop, 40th Conference on Neural Information
-        Processing Systems (NeurIPS 2026).</span>
+        Processing Systems.</span>
         <span class="note">*Co-first authors.</span>
       </li>
       <li>
-        <span class="au">Gupta, M.</span>, Shin, C., Lake, B., &amp; Kwan, T. (2026).
+        <span class="au">Gupta, M.</span>*, Shin, C.*, Lake, B., &amp; Kwan, T. (2026).
         Modeling student arithmetic reasoning by distilling cognitive priors into language models.
         <span class="status">Under review</span>
+        <span class="note">*Co-first authors.</span>
       </li>
       <li>
         <span class="au">Gupta, M.</span>, Campbell, D. I., &amp; Griffiths, T. L. (2026).
@@ -370,20 +454,50 @@ body[data-mode="arts"] #toggle:hover{
     </ol>
   </section>
 
-  <section>
-    <h2>Elsewhere</h2>
-    <p class="contact">
-      <a href="https://scholar.google.com/citations?user=8n1BqYUAAAAJ&amp;hl=en">Scholar</a> &middot;
-      <a href="https://github.com/MaxDGU">Github</a>
-    </p>
+  <section id="education">
+    <h2>Education</h2>
+    <dl class="cv">
+      <dt>Princeton University</dt>
+      <dd>M.S.E., Computer Science. 2024&ndash;2026.
+          Graduate Fellowship (full tuition and teaching stipend).</dd>
+      <dt>Columbia University</dt>
+      <dd>B.A., Applied Mathematics. 2017&ndash;2021.
+          Dean&rsquo;s List; Heinrich Research Fellowship; Spritz Family Research Grant.</dd>
+    </dl>
   </section>
 
-  <section>
-    <h2>Contact</h2>
-    <p class="contact">
-      <a href="mailto:mg7411@princeton.edu">mg7411@princeton.edu</a> &middot;
-      <a href="assets/Max%20Gupta%20CV-2026.pdf">Curriculum vitae (PDF)</a> &middot;
-      <a href="https://www.linkedin.com/in/max-g-991112a5/">LinkedIn</a>
+  <section id="contact">
+    <h2>Links &amp; Contact</h2>
+    <div class="icon-row" aria-label="External profiles and contact">
+      <a href="mailto:mg7411@princeton.edu" title="Email" aria-label="Email">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.5" y="4.5" width="19" height="15" rx="2"/>
+          <path d="M3.2 6.2 12 12.8l8.8-6.6"/>
+        </svg>
+      </a>
+      <a href="https://scholar.google.com/citations?user=8n1BqYUAAAAJ&amp;hl=en" title="Google Scholar" aria-label="Google Scholar" target="_blank" rel="noopener">
+        <svg viewBox="-1 -1 26 26" fill="currentColor" aria-hidden="true">
+          <path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.838 3.94A8 8 0 0 1 12 9a8 8 0 0 1 7.162 4.44L24 9.5z"/>
+        </svg>
+      </a>
+      <a href="https://github.com/MaxDGU" title="GitHub" aria-label="GitHub" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 2.88-.39c.98 0 1.96.13 2.88.39 2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+        </svg>
+      </a>
+      <a href="https://www.linkedin.com/in/max-g-991112a5/" title="LinkedIn" aria-label="LinkedIn" target="_blank" rel="noopener">
+        <svg viewBox="-1.5 -1.5 27 27" fill="currentColor" aria-hidden="true">
+          <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.73V1.73C24 .77 23.21 0 22.23 0z"/>
+        </svg>
+      </a>
+      <a href="https://substack.com/@maxgupta662811" title="Substack" aria-label="Substack" target="_blank" rel="noopener">
+        <svg viewBox="-2 -1.5 28 27" fill="currentColor" aria-hidden="true">
+          <path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/>
+        </svg>
+      </a>
+    </div>
+    <p class="cv-line">
+      <a href="assets/Max%20Gupta%20CV-2026.pdf">Curriculum vitae (PDF)</a>
     </p>
     <p class="foot">Cambridge, Massachusetts.</p>
   </section>
@@ -471,7 +585,7 @@ var SITE={
   links:[
     /* the arts side carries the arts links; scholar, github and contact
        read better as plain text on the science page */
-    {id:"writing", label:"writing", url:"https://substack.com/@maxgupta662811"},
+    {id:"writing", label:"writing", url:"./writing/"},
     {id:"sound",   label:"sound",   url:"https://soundcloud.com/max-gupta-777538832"},
     {id:"worlds",  label:"worlds",  url:"./worlds.html"}
   ]
@@ -1934,11 +2048,22 @@ function applyMode(next,remember){
 toggleEl.addEventListener("click",function(){
   applyMode(mode==="arts"?"science":"arts");
 });
-/* a direct link to #arts wins; otherwise the last side chosen here */
+/* a direct hash wins (#arts -> arts; #home/#news/#publications -> science);
+   otherwise fall back to the last side chosen here */
 var wanted=null;
+var cleanHomeHash=false;
 if(/^#arts\b/.test(location.hash)) wanted="arts";
-else { try{ wanted=localStorage.getItem(LS_MODE); }catch(e){} }
+else if(/^#(home|science|news|publications|education|contact)\b/.test(location.hash)){
+  wanted="science";
+  cleanHomeHash=/^#(home|science)\b/.test(location.hash);
+  try{ localStorage.setItem(LS_MODE,"science"); }catch(e){}
+}else{
+  try{ wanted=localStorage.getItem(LS_MODE); }catch(e){}
+}
 applyMode(wanted==="arts"?"arts":"science", false);
+if(cleanHomeHash && history.replaceState){
+  history.replaceState(null,"",location.pathname+location.search);
+}
 
 /* ---------- controls ---------- */
 var btnPause=document.getElementById("btn-pause");
