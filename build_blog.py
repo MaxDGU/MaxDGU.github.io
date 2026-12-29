@@ -451,13 +451,25 @@ class MarkdownRenderer:
                 out.append("<ol>\n" + "\n".join(items) + "\n</ol>")
                 continue
 
-            # Raw HTML block passthrough (e.g., <figure>, <div>, <iframe>)
-            if re.match(r"^<(figure|div|aside|details|iframe|table|section)\b", stripped):
+            # Raw HTML block passthrough (e.g., <figure>, <div>, <details>, <iframe>)
+            m_html = re.match(r"^<(figure|div|aside|details|iframe|table|section)\b", stripped)
+            if m_html:
+                tag = m_html.group(1)
+                open_re = re.compile(rf"<{tag}\b(?![^>]*/>)", re.I)
+                close_re = re.compile(rf"</{tag}\s*>", re.I)
                 html_lines = [line]
+                depth = len(open_re.findall(line)) - len(close_re.findall(line))
                 i += 1
-                while i < n and lines[i].strip():
-                    html_lines.append(lines[i])
-                    i += 1
+                if depth > 0:
+                    while i < n and depth > 0:
+                        cur = lines[i]
+                        html_lines.append(cur)
+                        depth += len(open_re.findall(cur)) - len(close_re.findall(cur))
+                        i += 1
+                else:
+                    while i < n and lines[i].strip():
+                        html_lines.append(lines[i])
+                        i += 1
                 out.append("\n".join(html_lines))
                 continue
 
@@ -499,7 +511,7 @@ class MarkdownRenderer:
 def extract_excerpt(body_md: str, max_chars: int = 210) -> str:
     for block in re.split(r"\n\s*\n", body_md):
         s = block.strip()
-        if not s or s.startswith(("#", "!", ">", "```", "$$", "[^")):
+        if not s or s.startswith(("#", "!", ">", "```", "$$", "[^", "<")):
             continue
         s = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", s)
         s = re.sub(r"[*_`~]", "", s)
@@ -532,7 +544,8 @@ def load_posts(posts_dir: Path, include_drafts: bool = False) -> List[Post]:
 
         renderer = MarkdownRenderer(asset_prefix="../..")
         body_html = renderer.render(body)
-        plain_words = re.findall(r"\b[\w'-]+\b", re.sub(r"<[^>]+>", " ", body_html))
+        body_for_wc = re.sub(r"<details\b.*?</details>", " ", body_html, flags=re.S | re.I)
+        plain_words = re.findall(r"\b[\w'-]+\b", re.sub(r"<[^>]+>", " ", body_for_wc))
         word_count = len(plain_words)
         read_minutes = max(1, round(word_count / 220))
 

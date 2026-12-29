@@ -6,7 +6,14 @@
     <atom:link href="https://maxdgu.github.io/writing/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Some Musings from my MiNd</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 29 Dec 2026 01:56:23 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 05:35:13 +0000</lastBuildDate>
+    <item>
+      <title>The Alignment Paradox of Post-Training</title>
+      <link>https://maxdgu.github.io/writing/post-training-human-alignment/</link>
+      <guid isPermaLink="true">https://maxdgu.github.io/writing/post-training-human-alignment/</guid>
+      <pubDate>Tue, 29 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Recently, a nice paper was released with the title: Post-training makes large language models less human-like. At first blush, the claim might seem paradoxical: isn&#x27;t post-training the stage most associated…</description>
+    </item>
     <item>
       <title>Increasing Context Length in LLM&#x27;s, Decreasing in Humans?</title>
       <link>https://maxdgu.github.io/writing/increasing-context-length-in-llms/</link>
