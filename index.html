@@ -11,6 +11,14 @@
 <meta name="author" content="Max Gupta">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2016%2016'%3E%3Cellipse%20cx='7.2'%20cy='10'%20rx='4.6'%20ry='3.2'%20fill='%23B4834C'%20transform='rotate(-20%207.2%2010)'/%3E%3Cline%20x1='11.2'%20y1='9'%20x2='11.2'%20y2='1.6'%20stroke='%23B4834C'%20stroke-width='1.3'/%3E%3C/svg%3E">
 <link rel="alternate" type="application/rss+xml" title="Max Gupta — Writing" href="./writing/feed.xml">
+<script>
+(function(){
+  try{
+    var t=localStorage.getItem("site-reading-theme-v1");
+    if(t==="dark") document.documentElement.setAttribute("data-reading","dark");
+  }catch(e){}
+})();
+</script>
 <style>
 :root{
   --paper:#EDE7DB;
@@ -170,21 +178,76 @@ body{
    only thing it shares with the field is the brass accent and the
    ink, so the two sides read as one site in two moods.          */
 :root{
-  --paper-lt:#FBF9F4;
+  --paper-lt:#F3EDE2;
+  --pill-bg:rgba(243,237,226,.78);
   --ink-lt:#1C1E22;
-  --muted:#5E6169;
-  --rule:rgba(28,30,34,.13);
+  --ink-body:#2A2D33;
+  --muted:#5B5E66;
+  --accent-hover:#7A5629;
+  --rule:rgba(28,30,34,.14);
+  --rule-strong:rgba(28,30,34,.28);
+  --dot-color:rgba(110,92,68,.15);
+  --rib-color:rgba(110,92,68,.03);
+}
+html[data-reading="dark"]{
+  --paper-lt:#16181D;
+  --pill-bg:rgba(22,24,29,.76);
+  --ink-lt:#EDE7DB;
+  --ink-body:rgba(237,231,219,.86);
+  --muted:rgba(237,231,219,.56);
+  --accent:#C4935B;
+  --accent-hover:#DFB37E;
+  --rule:rgba(237,231,219,.14);
+  --rule-strong:rgba(237,231,219,.30);
+  --dot-color:rgba(237,231,219,.10);
+  --rib-color:rgba(237,231,219,.022);
 }
 body[data-mode="science"]{
-  background:var(--paper-lt);
+  position:relative;
+  min-height:100vh;
+  background-color:var(--paper-lt);
+  background-image:
+    radial-gradient(120% 85% at 12% 0%, rgba(255,253,248,.78) 0%, transparent 58%),
+    radial-gradient(100% 90% at 92% 96%, rgba(180,131,76,.11) 0%, transparent 60%),
+    radial-gradient(140% 120% at 50% 45%, transparent 55%, rgba(92,74,50,.065) 100%),
+    radial-gradient(circle, var(--dot-color) 1px, transparent 1px),
+    repeating-linear-gradient(0deg, transparent 0 3px, var(--rib-color) 3px 4px);
+  background-size:100% 100%, 100% 100%, 100% 100%, 24px 24px, 100% 4px;
+  background-attachment:fixed, fixed, fixed, scroll, scroll;
   color:var(--ink-lt);
   font-family:var(--serif);
   line-height:1.62;
+  transition:background-color .22s var(--ease), color .22s var(--ease);
+}
+html[data-reading="dark"] body[data-mode="science"]{
+  background-image:
+    radial-gradient(115% 85% at 15% 5%, rgba(39,60,88,.44) 0%, transparent 60%),
+    radial-gradient(95% 85% at 90% 94%, rgba(196,147,91,.11) 0%, transparent 58%),
+    radial-gradient(140% 120% at 50% 45%, transparent 52%, rgba(8,10,14,.42) 100%),
+    radial-gradient(circle, var(--dot-color) 1px, transparent 1px),
+    repeating-linear-gradient(0deg, transparent 0 3px, var(--rib-color) 3px 4px);
+}
+body[data-mode="science"]::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  opacity:.34;
+  mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-size:220px 220px;
+}
+html[data-reading="dark"] body[data-mode="science"]::before{
+  opacity:.18;
+  mix-blend-mode:soft-light;
 }
 body[data-mode="arts"] #science{display:none}
 body[data-mode="science"] #arts{display:none}
 
 #science{
+  position:relative;
+  z-index:1;
   max-width:44rem;
   margin:0 auto;
   padding:clamp(52px,8vh,96px) 7vw clamp(64px,12vh,120px);
@@ -222,13 +285,13 @@ body[data-mode="science"] #arts{display:none}
   letter-spacing:.14em;text-transform:uppercase;
   color:var(--muted);
 }
-#science .news-body{flex:1;color:#2A2D33}
+#science .news-body{flex:1;color:var(--ink-body)}
 #science h1{
   margin:0 0 .5em;
   font-size:clamp(30px,5vw,40px);
   font-weight:400;letter-spacing:.005em;
 }
-#science .bio{margin:0 0 .4em;color:#2A2D33}
+#science .bio{margin:0 0 .4em;color:var(--ink-body)}
 #science section{margin-top:2.9em}
 #science h2{
   margin:0 0 .85em;
@@ -238,8 +301,9 @@ body[data-mode="science"] #arts{display:none}
   padding-bottom:.6em;border-bottom:1px solid var(--rule);
 }
 #science a{color:var(--ink-lt);text-decoration:underline;text-decoration-color:rgba(180,131,76,.55);
-  text-underline-offset:2px;text-decoration-thickness:1px}
-#science a:hover{color:#7A5629;text-decoration-color:var(--accent)}
+  text-underline-offset:2px;text-decoration-thickness:1px;
+  transition:color .18s var(--ease),text-decoration-color .18s var(--ease)}
+#science a:hover{color:var(--accent-hover);text-decoration-color:var(--accent)}
 #science a:focus-visible{outline:1px solid var(--accent);outline-offset:2px}
 
 /* education / elsewhere: term on the left, gloss under it */
@@ -302,29 +366,48 @@ body[data-mode="science"] #arts{display:none}
   font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);
 }
 
-/* ---------------- the toggle ----------------
-   One control, top right, in both modes. It names the side you are
-   NOT on, so it reads as a destination rather than a state. */
-#toggle{
+/* ---------------- corner controls ----------------
+   Top right: reading theme (Night / Paper) + Arts/Science toggle.
+   In Arts mode only the Science return pill is shown. */
+.corner-controls{
   position:fixed;top:20px;right:22px;z-index:40;
   display:flex;align-items:center;gap:8px;
-  background:transparent;border:1px solid var(--rule);
+}
+.pill-ctl{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--pill-bg);
+  -webkit-backdrop-filter:blur(8px);
+  backdrop-filter:blur(8px);
+  border:1px solid var(--rule);
   border-radius:999px;
-  padding:7px 15px 6px 12px;
+  padding:7px 14px 6px 12px;
   font-family:var(--mono);font-size:11px;
   letter-spacing:.22em;text-transform:uppercase;
   color:var(--muted);cursor:pointer;
-  transition:color .2s var(--ease),border-color .2s var(--ease),background .2s var(--ease);
+  transition:color .2s var(--ease),border-color .2s var(--ease),background-color .2s var(--ease);
 }
-#toggle:hover{color:var(--ink-lt);border-color:rgba(28,30,34,.3)}
-#toggle:focus-visible{outline:1px solid var(--accent);outline-offset:3px}
+.pill-ctl:hover{color:var(--ink-lt);border-color:var(--rule-strong)}
+.pill-ctl:focus-visible{outline:1px solid var(--accent);outline-offset:3px}
 .tog-dot{
   width:6px;height:6px;background:var(--accent);
   transform:rotate(45deg);
   transition:transform .3s var(--ease);
+  flex:none;
 }
-#toggle:hover .tog-dot{transform:rotate(135deg)}
+.pill-ctl:hover .tog-dot{transform:rotate(135deg)}
+.theme-dot{
+  width:8px;height:8px;border-radius:50%;
+  border:1px solid var(--accent);
+  background:linear-gradient(90deg, var(--accent) 50%, transparent 50%);
+  flex:none;
+  transition:transform .3s var(--ease);
+}
+html[data-reading="dark"] .theme-dot{transform:rotate(180deg)}
+body[data-mode="arts"] #theme-toggle{display:none}
 body[data-mode="arts"] #toggle{
+  background:transparent;
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
   border-color:var(--hairline);
   color:rgba(237,231,219,.55);
 }
@@ -334,23 +417,29 @@ body[data-mode="arts"] #toggle:hover{
 /* the field's own chrome sits top-left / bottom, so the toggle never
    collides with it; on a phone the mark moves down out of its way */
 @media (max-width:600px){
-  #toggle{top:14px;right:14px;padding:6px 12px 5px 10px}
+  .corner-controls{top:14px;right:14px;gap:6px}
+  .pill-ctl{padding:6px 12px 5px 10px}
   #science{font-size:16px;padding-top:76px}
   #science .news-list li{flex-direction:column;gap:.2em}
   #science .news-date{width:auto}
 }
 
 @media (prefers-reduced-motion:reduce){
-  #toggle,.tog-dot{transition:none}
+  .pill-ctl,.tog-dot,.theme-dot{transition:none}
 }
 
 </style>
 </head>
 <body data-mode="science">
 
-<button id="toggle" type="button" aria-pressed="false">
-  <span class="tog-dot" aria-hidden="true"></span><span id="tog-label">Arts</span>
-</button>
+<div class="corner-controls">
+  <button id="theme-toggle" class="pill-ctl" type="button" aria-pressed="false" aria-label="Switch to dark reading theme">
+    <span class="theme-dot" aria-hidden="true"></span><span id="theme-label">Night</span>
+  </button>
+  <button id="toggle" class="pill-ctl" type="button" aria-pressed="false">
+    <span class="tog-dot" aria-hidden="true"></span><span id="tog-label">Arts</span>
+  </button>
+</div>
 
 <!-- ======================= SCIENCE ======================= -->
 <main id="science">
@@ -2040,6 +2129,30 @@ function applyMode(next,remember){
 toggleEl.addEventListener("click",function(){
   applyMode(mode==="arts"?"science":"arts");
 });
+/* reading theme toggle (shared with /writing/ via site-reading-theme-v1) */
+(function(){
+  var btn=document.getElementById("theme-toggle");
+  var lbl=document.getElementById("theme-label");
+  if(!btn||!lbl) return;
+  function syncTheme(){
+    var dark=document.documentElement.getAttribute("data-reading")==="dark";
+    lbl.textContent=dark?"Paper":"Night";
+    btn.setAttribute("aria-pressed",String(dark));
+    btn.setAttribute("aria-label",dark?"Switch to warm paper theme":"Switch to dark reading theme");
+  }
+  btn.addEventListener("click",function(){
+    var dark=document.documentElement.getAttribute("data-reading")==="dark";
+    if(dark){
+      document.documentElement.removeAttribute("data-reading");
+      try{ localStorage.setItem("site-reading-theme-v1","paper"); }catch(e){}
+    }else{
+      document.documentElement.setAttribute("data-reading","dark");
+      try{ localStorage.setItem("site-reading-theme-v1","dark"); }catch(e){}
+    }
+    syncTheme();
+  });
+  syncTheme();
+})();
 /* a direct hash wins (#arts -> arts; #home/#news/#publications -> science);
    otherwise fall back to the last side chosen here */
 var wanted=null;

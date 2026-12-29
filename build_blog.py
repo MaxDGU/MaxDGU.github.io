@@ -34,10 +34,7 @@ SITE_TITLE = "Max Gupta"
 SITE_URL = "https://maxdgu.github.io"
 SITE_AUTHOR = "Max Gupta"
 WRITING_SUBTITLE = "Essays, research notes, and dispatches"
-WRITING_INTRO = (
-    "Longer notes on cognitive science, machine learning, interpretability, "
-    "and whatever else has been occupying my attention."
-)
+WRITING_INTRO = "Some Musings from my MiNd"
 
 FAVICON_HREF = (
     "data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20"

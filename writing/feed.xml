@@ -4,9 +4,9 @@
     <title>Max Gupta — Writing</title>
     <link>https://maxdgu.github.io/writing/</link>
     <atom:link href="https://maxdgu.github.io/writing/feed.xml" rel="self" type="application/rss+xml"/>
-    <description>Longer notes on cognitive science, machine learning, interpretability, and whatever else has been occupying my attention.</description>
+    <description>Some Musings from my MiNd</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 11 Dec 2026 20:34:23 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 01:56:23 +0000</lastBuildDate>
     <item>
       <title>Increasing Context Length in LLM&#x27;s, Decreasing in Humans?</title>
       <link>https://maxdgu.github.io/writing/increasing-context-length-in-llms/</link>

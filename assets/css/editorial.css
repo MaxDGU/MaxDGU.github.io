@@ -6,50 +6,92 @@
    ========================================================================== */
 
 :root {
-  --paper: #FBF9F4;
-  --paper-2: #F4F0E6;
+  --paper: #F3EDE2;
+  --paper-2: #EAE2D3;
+  --pill-bg: rgba(243, 237, 226, .78);
   --ink: #1C1E22;
   --ink-body: #2A2D33;
-  --muted: #5E6169;
+  --muted: #5B5E66;
   --accent: #B4834C;
   --accent-hover: #7A5629;
   --accent-soft: rgba(180, 131, 76, .14);
-  --rule: rgba(28, 30, 34, .13);
-  --rule-strong: rgba(28, 30, 34, .26);
-  --surface: rgba(28, 30, 34, .035);
-  --fig-bg: #FFFFFF;
+  --rule: rgba(28, 30, 34, .14);
+  --rule-strong: rgba(28, 30, 34, .28);
+  --surface: rgba(28, 30, 34, .04);
+  --fig-bg: #FCF9F4;
+  --dot-color: rgba(110, 92, 68, .15);
+  --rib-color: rgba(110, 92, 68, .03);
   --serif: Georgia, "Times New Roman", serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
   --ease: cubic-bezier(.3, .7, .3, 1);
 }
 
 html[data-reading="dark"] {
-  --paper: #17191D;
-  --paper-2: #1E2127;
+  --paper: #16181D;
+  --paper-2: #1D2129;
+  --pill-bg: rgba(22, 24, 29, .76);
   --ink: #EDE7DB;
   --ink-body: rgba(237, 231, 219, .86);
-  --muted: rgba(237, 231, 219, .54);
+  --muted: rgba(237, 231, 219, .56);
   --accent: #C4935B;
   --accent-hover: #DFB37E;
   --accent-soft: rgba(196, 147, 91, .16);
   --rule: rgba(237, 231, 219, .14);
   --rule-strong: rgba(237, 231, 219, .30);
-  --surface: rgba(237, 231, 219, .05);
+  --surface: rgba(237, 231, 219, .055);
   --fig-bg: #F6F3EC;
+  --dot-color: rgba(237, 231, 219, .10);
+  --rib-color: rgba(237, 231, 219, .022);
 }
 
 * { box-sizing: border-box; }
 html { min-height: 100%; }
 body {
+  position: relative;
   margin: 0;
-  min-height: 100%;
-  background: var(--paper);
+  min-height: 100vh;
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(120% 85% at 12% 0%, rgba(255, 253, 248, .78) 0%, transparent 58%),
+    radial-gradient(100% 90% at 92% 96%, rgba(180, 131, 76, .11) 0%, transparent 60%),
+    radial-gradient(140% 120% at 50% 45%, transparent 55%, rgba(92, 74, 50, .065) 100%),
+    radial-gradient(circle, var(--dot-color) 1px, transparent 1px),
+    repeating-linear-gradient(0deg, transparent 0 3px, var(--rib-color) 3px 4px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px, 100% 4px;
+  background-attachment: fixed, fixed, fixed, scroll, scroll;
   color: var(--ink);
   font-family: var(--serif);
   font-size: 17px;
   line-height: 1.66;
   -webkit-font-smoothing: antialiased;
   transition: background-color .22s var(--ease), color .22s var(--ease);
+}
+html[data-reading="dark"] body {
+  background-image:
+    radial-gradient(115% 85% at 15% 5%, rgba(39, 60, 88, .44) 0%, transparent 60%),
+    radial-gradient(95% 85% at 90% 94%, rgba(196, 147, 91, .11) 0%, transparent 58%),
+    radial-gradient(140% 120% at 50% 45%, transparent 52%, rgba(8, 10, 14, .42) 100%),
+    radial-gradient(circle, var(--dot-color) 1px, transparent 1px),
+    repeating-linear-gradient(0deg, transparent 0 3px, var(--rib-color) 3px 4px);
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: .34;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}
+html[data-reading="dark"] body::before {
+  opacity: .18;
+  mix-blend-mode: soft-light;
+}
+.page {
+  position: relative;
+  z-index: 1;
 }
 
 a {
@@ -85,7 +127,9 @@ button:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: var(--paper);
+  background: var(--pill-bg);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   border: 1px solid var(--rule);
   border-radius: 999px;
   padding: 7px 14px 6px 12px;
