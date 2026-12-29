@@ -234,7 +234,7 @@ html[data-reading="dark"] .theme-dot {
   color: var(--accent);
 }
 .pg-head .intro {
-  margin: 0;
+  margin: .55em 0 0;
   color: var(--ink-body);
 }
 

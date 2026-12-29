@@ -598,17 +598,6 @@ def nav_html(root_prefix: str, active: str) -> str:
 
 
 def render_archive_page(posts: List[Post]) -> str:
-    all_tags = sorted({t for p in posts for t in p.tags})
-    tag_bar_html = ""
-    if len(all_tags) > 1:
-        buttons = ['<button class="tag-btn active" type="button" data-tag="all">All</button>']
-        for tag in all_tags:
-            buttons.append(
-                f'<button class="tag-btn" type="button" data-tag="{html.escape(tag.lower(), quote=True)}">'
-                f"{html.escape(tag)}</button>"
-            )
-        tag_bar_html = f'<div class="tag-bar" role="group" aria-label="Filter by topic">{"".join(buttons)}</div>'
-
     by_year: Dict[int, List[Post]] = {}
     for p in posts:
         by_year.setdefault(p.date.year, []).append(p)
@@ -617,23 +606,17 @@ def render_archive_page(posts: List[Post]) -> str:
     for year in sorted(by_year.keys(), reverse=True):
         items: List[str] = []
         for p in by_year[year]:
-            tags_attr = " ".join(t.lower() for t in p.tags)
-            tag_spans = ""
-            if p.tags:
-                joined = " &middot; ".join(html.escape(t) for t in p.tags)
-                tag_spans = f'<span class="meta-sep">/</span><span class="tag-label">{joined}</span>'
             draft_badge = ' <span class="tag-label">[draft]</span>' if p.draft else ""
             excerpt_html = (
                 f'<p class="post-excerpt">{html.escape(p.summary)}</p>' if p.summary else ""
             )
             items.append(
                 f"""\
-    <li class="post-item" data-tags="{html.escape(tags_attr, quote=True)}">
+    <li class="post-item">
       <div class="post-meta">
         <time datetime="{p.date.isoformat()}">{format_date_short(p.date)}</time>
         <span class="meta-sep">&middot;</span>
-        <span>{p.read_minutes} min read</span>
-        {tag_spans}{draft_badge}
+        <span>{p.read_minutes} min read</span>{draft_badge}
       </div>
       <h3 class="post-title"><a href="./{p.slug}/">{html.escape(p.title)}</a></h3>
       {excerpt_html}
@@ -648,31 +631,6 @@ def render_archive_page(posts: List[Post]) -> str:
     </ol>
   </section>"""
         )
-
-    filter_script = ""
-    if len(all_tags) > 1:
-        filter_script = """\
-<script>
-(function(){
-  var btns=document.querySelectorAll(".tag-btn");
-  var items=document.querySelectorAll(".post-item");
-  var groups=document.querySelectorAll(".year-group");
-  btns.forEach(function(btn){
-    btn.addEventListener("click",function(){
-      var chosen=btn.getAttribute("data-tag");
-      btns.forEach(function(b){ b.classList.toggle("active",b===btn); });
-      items.forEach(function(item){
-        var tags=(item.getAttribute("data-tags")||"").split(/\\s+/);
-        item.hidden=!(chosen==="all"||tags.indexOf(chosen)>=0);
-      });
-      groups.forEach(function(g){
-        var visible=g.querySelectorAll(".post-item:not([hidden])").length;
-        g.hidden=(visible===0);
-      });
-    });
-  });
-})();
-</script>"""
 
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -697,9 +655,7 @@ def render_archive_page(posts: List[Post]) -> str:
 
   <header class="pg-head">
     <h1>Writing</h1>
-    <p class="sub">{html.escape(WRITING_SUBTITLE)}</p>
     <p class="intro">{html.escape(WRITING_INTRO)}</p>
-    {tag_bar_html}
   </header>
 
 {chr(10).join(sections)}
@@ -710,7 +666,6 @@ def render_archive_page(posts: List[Post]) -> str:
   </footer>
 </main>
 {READING_THEME_SCRIPT}
-{filter_script}
 </body>
 </html>
 """
@@ -735,9 +690,6 @@ def render_post_page(post: Post, prev_post: Optional[Post], next_post: Optional[
             origin_html = f'<p class="article-origin">{html.escape(post.originally)}.</p>'
 
     tag_spans = ""
-    if post.tags:
-        joined = " &middot; ".join(html.escape(t) for t in post.tags)
-        tag_spans = f'<span class="meta-sep">/</span><span class="tag-label">{joined}</span>'
 
     nav_slots = ""
     if prev_post or next_post:
