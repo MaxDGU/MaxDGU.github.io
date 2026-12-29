@@ -50,7 +50,7 @@
       <div class="post-meta">
         <time datetime="2026-12-29">Dec 29, 2026</time>
         <span class="meta-sep">&middot;</span>
-        <span>9 min read</span>
+        <span>8 min read</span>
         
       </div>
       <h1>The Alignment Paradox of Post-Training</h1>
@@ -236,12 +236,10 @@ G. It was terrible D. It wasn't terrible H. It was amazing C. It wasn't amazing
 Choice: G</pre>
 </div>
 </div>
-
-<p class="drawer-note">For the normative control, we keep these exact same prompt templates, choice positions, step budget, and exact per-decision entropy — swapping only the behavioral choice distribution for literal speakers, expected-value maximizers, and non-sticky bandits.</p>
 </div>
 </details>
-<figure><img src="../../assets/blog/post-training-human-alignment/fig3-cog-healing.png" alt="Figure 3: Alignment healing from Olmo-3-7B-Instruct after 81 steps of synthetic distillation. Left: Psych-201 NLL recovery versus an entropy-matched normative control. Right: NLL advantage (± SE) of cognitive models over the normative control across domains." loading="lazy"><figcaption>Figure 3: Alignment healing from Olmo-3-7B-Instruct after 81 steps of synthetic distillation. Left: Psych-201 NLL recovery versus an entropy-matched normative control. Right: NLL advantage (± SE) of cognitive models over the normative control across domains.</figcaption></figure>
-<p>Despite the tiny compute budget, cognitive model distillation closes roughly half of the post-training alignment gap found in Binz et al. across 148/149 of the Psych-201 studies and critically does so without hurting held-out assistant preference accuracy (holding steady around 90%). Even compared against an entropy-matched normative control trained on the exact same prompts, the cognitive models win on 102/149 studies — most clearly in psycholinguistics, repeated choices, and risky decisions.</p>
+<figure><img src="../../assets/blog/post-training-human-alignment/fig3-cog-healing.png" alt="Figure 3: Psych-201 NLL across Olmo-3-7B-Instruct post-training stages followed by 81 steps of synthetic cognitive model distillation (+ Heal)." loading="lazy"><figcaption>Figure 3: Psych-201 NLL across Olmo-3-7B-Instruct post-training stages followed by 81 steps of synthetic cognitive model distillation (+ Heal).</figcaption></figure>
+<p>Despite the tiny compute budget, cognitive model distillation closes roughly half of the post-training alignment gap found in Binz et al. across 148/149 of the Psych-201 studies and critically does so without hurting held-out assistant preference accuracy (holding steady around 90%).</p>
 <p>Coming back to the opening paradox, these follow-up experiments suggest normative assistant alignment and descriptive human alignment don't have to be zero-sum. Standard post-training (in particular DPO) suppresses real human quirks like behavioral stickiness to optimize the chat quality of an assistant. A quick post-post-training pass using calibrated cognitive models shows some promise for post-hoc alignment. We keep the normatively helpful assistant, and distill a better descriptive prior for human behavior without ever touching scarce lab data.</p>
 <hr>
 <details class="drawer">
@@ -255,7 +253,7 @@ Choice: G</pre>
 <tr><th>Evaluation set</th><td>Psych-201 held-out test split (149 studies, 6,412 participant sessions, 1,019,846 scored human choices inside <code>&lt;&lt;…&gt;&gt;</code> brackets; equal-study raw NLL matching Binz et al.).</td></tr>
 <tr><th>Stage sweep models</th><td><code>allenai/Olmo-3-1025-7B</code> → <code>Olmo-3-7B-Instruct-{SFT, DPO, final}</code>, <code>Olmo-3-7B-Think-{SFT, DPO, final}</code>, <code>Olmo-3-7B-RL-Zero-{Math, Code, IF, Mix}</code>; plus <code>Llama-3.1-8B</code> → <code>allenai/Llama-3.1-Tulu-3-8B-{SFT, DPO, final}</code>.</td></tr>
 <tr><th>Causal DPO ablation</th><td>Full-parameter FSDP from <code>Olmo-3-7B-Instruct-SFT</code> on 12,288 pairs from <code>allenai/Dolci-Instruct-DPO</code> (512 held-out val pairs), 96 steps, global batch 128, <code>lr = 3e-6</code>, length-normalized DPO (<code>β = 5</code>), NLL anchor weight <code>λ = 1.0</code>.</td></tr>
-<tr><th>Post-post-training</th><td>Full-parameter FSDP from final <code>Olmo-3-7B-Instruct</code> on 2,600 synthetic rollouts (81 steps, global batch 32, <code>lr = 3e-6</code>, 114s on 4× H100). Three generators: Bandit-Habit (Q-learning with asymmetric α+/α− &amp; stickiness), CPT (Tversky–Kahneman value/weighting), and RSA politeness pragmatics. Control matches exact templates and per-decision Shannon entropy.</td></tr>
+<tr><th>Post-post-training</th><td>Full-parameter FSDP from final <code>Olmo-3-7B-Instruct</code> on 2,600 synthetic rollouts (81 steps, global batch 32, <code>lr = 3e-6</code>, 114s on 4× H100). Three generators: Bandit-Habit (Q-learning with asymmetric α+/α− &amp; stickiness), CPT (Tversky–Kahneman value/weighting), and RSA politeness pragmatics.</td></tr>
 </table>
 </div>
 </details>
